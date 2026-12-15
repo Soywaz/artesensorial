@@ -3033,6 +3033,25 @@ function doLogout() {
   render();
 }
 
+/* ---------- Menú móvil lateral ---------- */
+function setMobileNav(open) {
+  const panel = $('#mnav');
+  const burger = $('#burger');
+  if (!panel) return;
+  document.body.classList.toggle('mnav-open', open);
+  panel.setAttribute('aria-hidden', String(!open));
+  panel.inert = !open;
+  if (burger) {
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  }
+  if (open) {
+    if ($('#accMenu')) $('#accMenu').hidden = true;
+    if ($('#langMenu')) $('#langMenu').hidden = true;
+    setTimeout(() => { const c = $('#mnavClose'); if (c) c.focus({ preventScroll: true }); }, 60);
+  }
+}
+
 /* ---------- Router Principal ---------- */
 let timer;
 function render() {
@@ -3046,6 +3065,7 @@ function render() {
   $('#view').innerHTML = view(arg) || '';
   $$('nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#/' + (p === 'inicio' ? '' : p)));
   $('#nav').classList.remove('open');
+  setMobileNav(false);
   $('#accMenu').hidden = true;
   $('#accBtn').setAttribute('aria-expanded', 'false');
   if ($('#langMenu')) $('#langMenu').hidden = true;
@@ -3658,12 +3678,29 @@ document.addEventListener('keydown', e => {
     if (nav && nav.classList.contains('open')) {
       nav.classList.remove('open');
     }
+    if (document.body.classList.contains('mnav-open')) {
+      setMobileNav(false);
+      if ($('#burger')) $('#burger').focus();
+    }
     setWaWidgetOpen(false);
   }
 });
 
-/* Menú móvil y volver arriba */
-$('#burger').onclick = () => $('#nav').classList.toggle('open');
+/* Menú móvil (panel lateral derecho) y volver arriba */
+$('#burger').onclick = () => setMobileNav(!document.body.classList.contains('mnav-open'));
+if ($('#mnavClose')) $('#mnavClose').onclick = () => setMobileNav(false);
+if ($('#mnavOverlay')) $('#mnavOverlay').onclick = () => setMobileNav(false);
+$$('#mnav a').forEach(a => a.addEventListener('click', () => setMobileNav(false)));
+window.matchMedia('(min-width: 961px)').addEventListener('change', e => { if (e.matches) setMobileNav(false); });
+/* Mantiene el foco dentro del panel mientras está abierto */
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Tab' || !document.body.classList.contains('mnav-open')) return;
+  const items = $$('#mnav a, #mnav button');
+  if (!items.length) return;
+  const first = items[0], last = items[items.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 
 const btt = $('#backToTop');
 if (btt) {
