@@ -1,0 +1,59 @@
+ARTE SENSORIAL
+                               │
+                ┌──────────────┴──────────────┐
+                │                             │
+          SITIO PÚBLICO              MI PROCESO CREATIVO
+                │                     (sistema privado)
+                │                             │
+ ┌──────────────┼──────────────┐       ┌──────┴──────┐
+ │              │              │       │             │
+INICIO    ARTE SENSORIAL   EXPERIENCIAS   SILVANA    FAMILIA
+ │              │              │          │           │
+ │              │              │          │           └─ Perfil niño
+ │              │              │          │              ├─ Su historia
+ │              │              │          │              ├─ Línea de tiempo
+ │              │              │          │              ├─ Galería
+ │              │              │          │              ├─ Observaciones
+ │              │              │          │              └─ Resúmenes
+ │              │              │          │
+ │              │              │          ├─ Niños
+ │              │              │          ├─ Sesiones
+ │              │              │          ├─ Galería
+ │              │              │          ├─ Informes
+ │              │              │          └─ Usuarios
+ │              │              │
+ │              │              ├─ Academia de pintura
+ │              │              ├─ Cumpleaños artísticos
+ │              │              ├─ Experiencias para instituciones
+ │              │              ├─ Bienestar para adultos
+ │              │              ├─ Celebraciones holísticas
+ │              │              ├─ Acompañamiento individual
+ │              │              └─ Encuentros Vitamínicos
+ │              │
+ │              ├─ Nuestra historia
+ │              ├─ Filosofía
+ │              ├─ Metodología
+ │              ├─ Silvana
+ │              ├─ Valores
+ │              └─ Galería
+ │
+ ├─ Hero inmersivo
+ ├─ Introducción / filosofía
+ ├─ Experiencias destacadas
+ ├─ Mi Proceso Creativo
+ ├─ Historia de Silvana
+ └─ CTA / Contacto
+
+
+             OTRAS SECCIONES PÚBLICAS
+                       │
+          ┌────────────┴────────────┐
+          │                         │
+     INFORMACIÓN                 CONTACTO
+          │                         │
+     ├─ Horarios                ├─ WhatsApp
+     ├─ Tarifas                 ├─ Formulario
+     ├─ Ubicación               ├─ Email
+     ├─ Preguntas frecuentes    ├─ Ubicación
+     ├─ Privacidad              └─ Redes sociales
+     └─ Uso de imágenes

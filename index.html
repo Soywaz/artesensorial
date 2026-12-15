@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arte Sensorial · Crear, sentir, crecer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    document.documentElement.classList.add('as-preloader-active');
+    try {
+      if (localStorage.getItem('as_theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (e) {}
+  })();
+</script>
+<link rel="preload" as="image" href="assets/preloader.png" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero.png">
+</head>
+<body>
+<div id="sitePreloader" class="site-preloader" role="status" aria-live="polite" aria-label="Cargando Arte Sensorial">
+  <div class="preloader-ambient" aria-hidden="true">
+    <span class="preloader-orb preloader-orb-1"></span>
+    <span class="preloader-orb preloader-orb-2"></span>
+    <span class="preloader-orb preloader-orb-3"></span>
+  </div>
+  <div class="preloader-frame" aria-hidden="true"></div>
+  <div class="preloader-stage">
+    <div class="preloader-mark">
+      <span class="preloader-aura" aria-hidden="true"></span>
+      <img
+        src="assets/preloader.png"
+        alt="Arte Sensorial"
+        class="preloader-img"
+        width="2172"
+        height="724"
+        decoding="sync"
+        fetchpriority="high"
+      >
+    </div>
+    <div class="preloader-line" aria-hidden="true">
+      <span class="preloader-line-fill"></span>
+    </div>
+    <p class="preloader-tagline" data-i18n="hero.lema">Crear · Sentir · Crecer</p>
+  </div>
+</div>
+<a class="skip" href="#view" data-i18n="skip">Saltar al contenido</a>
+<header class="bar">
+  <a class="logo" href="#/" aria-label="Arte Sensorial - Inicio">
+    <img src="assets/logo.png" alt="Arte Sensorial" class="logo-img">
+  </a>
+  <nav id="nav" aria-label="Principal">
+    <a href="#/" data-i18n="nav.inicio">Inicio</a>
+    <a href="#/nosotros" data-i18n="nav.nosotros">Arte Sensorial</a>
+    <a href="#/experiencias" data-i18n="nav.experiencias">Experiencias</a>
+    <a href="#/proceso" data-i18n="nav.proceso">Mi proceso creativo</a>
+    <a href="#/informacion" data-i18n="nav.informacion">Información</a>
+    <a href="#/contacto" data-i18n="nav.contacto">Contacto</a>
+  </nav>
+  <div class="bar-actions">
+    <div class="acc">
+      <button type="button" id="accBtn" class="nav-icon-btn" aria-expanded="false" aria-controls="accMenu" aria-label="Acceder" title="Acceder">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </button>
+      <div id="accMenu" class="acc-dropdown-menu" hidden>
+        <div class="acc-menu-header">Portales privados</div>
+        <a class="acc-item acc-item-role" href="#/portal/admin">
+          <span class="acc-role-icon admin">🎨</span>
+          <div>
+            <strong>Silvana · Administradora</strong>
+            <small>Dirección y gestión del taller</small>
+          </div>
+        </a>
+        <a class="acc-item acc-item-role" href="#/portal/familia">
+          <span class="acc-role-icon familia">👨‍👩‍👧</span>
+          <div>
+            <strong>Familia / Acudiente</strong>
+            <small>Bitácora y avances de tu niño</small>
+          </div>
+        </a>
+        <a class="acc-item acc-item-role" href="#/portal/facilitador">
+          <span class="acc-role-icon facilitador">🖌️</span>
+          <div>
+            <strong>Facilitador</strong>
+            <small>Registro de sesiones y obras</small>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="lang">
+      <button type="button" id="langBtn" class="nav-icon-btn lang-btn" aria-expanded="false" aria-controls="langMenu" aria-label="Cambiar idioma" title="Idioma (ES)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+        <span class="lang-code" id="langCode">ES</span>
+      </button>
+      <div id="langMenu" class="lang-dropdown-menu" hidden role="menu" aria-label="Seleccionar idioma">
+        <div class="acc-menu-header" data-i18n="lang.title">Idioma</div>
+        <button type="button" class="lang-option active" data-lang="es" role="menuitemradio" aria-checked="true">
+          <span class="lang-badge">ES</span>
+          <span class="lang-label">
+            <strong>Español</strong>
+            <small>Predeterminado</small>
+          </span>
+          <span class="lang-check" aria-hidden="true">✓</span>
+        </button>
+        <button type="button" class="lang-option" data-lang="en" role="menuitemradio" aria-checked="false">
+          <span class="lang-badge">EN</span>
+          <span class="lang-label">
+            <strong>English</strong>
+            <small>International</small>
+          </span>
+          <span class="lang-check" aria-hidden="true">✓</span>
+        </button>
+        <button type="button" class="lang-option" data-lang="fr" role="menuitemradio" aria-checked="false">
+          <span class="lang-badge">FR</span>
+          <span class="lang-label">
+            <strong>Français</strong>
+            <small>Atelier</small>
+          </span>
+          <span class="lang-check" aria-hidden="true">✓</span>
+        </button>
+      </div>
+    </div>
+    <button type="button" id="themeBtn" class="nav-icon-btn theme-btn" aria-pressed="false" aria-label="Cambiar a modo oscuro" title="Modo oscuro">
+      <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+    </button>
+    <button type="button" class="burger" id="burger" aria-label="Abrir menú">☰</button>
+  </div>
+</header>
+<main id="view" tabindex="-1"></main>
+<footer id="foot">
+  <div class="foot-palette-bar" aria-hidden="true"></div>
+  <div class="foot-container">
+    <div class="foot-grid">
+      <!-- Columna 1: Marca y Propósito -->
+      <div class="foot-brand">
+        <a class="foot-logo" href="#/">
+          <span class="foot-logo-dot" aria-hidden="true"></span>
+          Arte Sensorial
+        </a>
+        <p class="foot-tagline">Crear · Sentir · Crecer</p>
+        <p class="foot-desc">
+          Un espacio de exploración artística y bienestar donde cada proceso creativo se acompaña con respeto, estimulando los sentidos y el desarrollo emocional de niños, adultos y comunidades.
+        </p>
+        <div class="foot-pills">
+          <span class="foot-pill">🌿 Enfoque consciente</span>
+          <span class="foot-pill">🎨 Materiales incluidos</span>
+          <span class="foot-pill">✨ Grupos cuidados</span>
+        </div>
+        <div class="foot-socials" aria-label="Redes sociales">
+          <a class="foot-social-btn" href="https://wa.me/573162559674" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </a>
+          <a class="foot-social-btn" href="#" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a class="foot-social-btn" href="#" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </a>
+          <a class="foot-social-btn" href="#" aria-label="TikTok" title="TikTok">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Columna 2: Navegación Principal -->
+      <div class="foot-col">
+        <h4 data-i18n="foot.explore">Explora</h4>
+        <ul class="foot-links">
+          <li><a href="#/" data-i18n="nav.inicio">Inicio</a></li>
+          <li><a href="#/nosotros" data-i18n="nav.nosotros">Arte Sensorial</a></li>
+          <li><a href="#/experiencias" data-i18n="nav.experiencias">Experiencias</a></li>
+          <li><a href="#/proceso" data-i18n="nav.proceso">Mi proceso creativo</a></li>
+          <li><a href="#/informacion" data-i18n="nav.informacion">Información y preguntas</a></li>
+          <li><a href="#/contacto" data-i18n="nav.contacto">Contacto y ubicación</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 3: Experiencias Destacadas -->
+      <div class="foot-col">
+        <h4 data-i18n="foot.experiences">Experiencias</h4>
+        <ul class="foot-links">
+          <li><a href="#/experiencias/academia">Academia de pintura</a></li>
+          <li><a href="#/experiencias/bienestar">Bienestar para adultos</a></li>
+          <li><a href="#/experiencias/cumpleanos">Cumpleaños artísticos</a></li>
+          <li><a href="#/experiencias/vitaminicos">Encuentros Vitamínicos</a></li>
+          <li><a href="#/experiencias/individual">Acompañamiento individual</a></li>
+          <li><a href="#/experiencias/instituciones">Colegios e instituciones</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 4: Contacto y Portales -->
+      <div class="foot-col">
+        <h4 data-i18n="foot.contact">Atención & Sede</h4>
+        <ul class="foot-contact-list">
+          <li class="foot-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <div>
+              <a href="https://wa.me/573162559674" target="_blank" rel="noopener noreferrer">+57 316 255 9674</a>
+              <div style="font-size:0.8rem;color:#bfb3ab">Atención por WhatsApp</div>
+            </div>
+          </li>
+          <li class="foot-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <a href="mailto:hola@artesensorial.co">hola@artesensorial.co</a>
+          </li>
+          <li class="foot-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>Antioquia, Colombia</span>
+          </li>
+          <li class="foot-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Lun–Vie: 8:00–18:00<br>Sáb: 9:00–13:00</span>
+          </li>
+        </ul>
+
+        <div class="foot-portal-tag">
+          <p>Plataforma y seguimiento:</p>
+          <div class="foot-portal-links">
+            <a class="foot-portal-btn" href="#/portal/familia">Familia</a>
+            <a class="foot-portal-btn" href="#/portal/facilitador">Facilitador</a>
+            <a class="foot-portal-btn" href="#/portal/admin">Admin</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="foot-divider" aria-hidden="true">
+
+    <!-- Barra inferior con copyright y legal -->
+    <div class="foot-bottom">
+      <div>
+        © 2026 Arte Sensorial · Todos los derechos reservados.
+      </div>
+      <div class="foot-bottom-links">
+        <a href="#/informacion/privacidad">Privacidad</a>
+        <a href="#/informacion/terminos">Términos</a>
+        <a href="#/informacion/imagenes">Uso de imágenes</a>
+      </div>
+      <a href="#" class="foot-back-to-top" id="backToTop" aria-label="Volver al inicio de la página">
+        <span>Arriba</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="19" x2="12" y2="5"></line>
+          <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+<!-- Botones flotantes inferiores derechos: Volver arriba + Widget de WhatsApp -->
+<div class="floating-dock" aria-label="Accesos rápidos">
+  <button
+    type="button"
+    id="floatingBackToTop"
+    class="fab-btt"
+    aria-label="Volver arriba"
+    title="Volver arriba"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
+
+  <div class="wa-widget" id="waWidget">
+    <div
+      id="waWidgetPanel"
+      class="wa-panel"
+      role="dialog"
+      aria-labelledby="waPanelTitle"
+      hidden
+    >
+      <div class="wa-panel-bar" aria-hidden="true"></div>
+      <div class="wa-panel-head">
+        <div class="wa-panel-identity">
+          <div class="wa-avatar">
+            <img src="assets/logo.png" alt="Arte Sensorial">
+            <span class="wa-status-dot" aria-hidden="true"></span>
+          </div>
+          <div class="wa-panel-meta">
+            <strong id="waPanelTitle">Arte Sensorial · Silvana</strong>
+            <span id="waPanelSubtitle" data-i18n="wa.subtitle">Atención por WhatsApp · Responde pronto</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="waWidgetClose"
+          class="wa-close-btn"
+          aria-label="Cerrar chat de WhatsApp"
+          title="Cerrar"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="wa-panel-body">
+        <div class="wa-bubble">
+          <p id="waWelcomeText" data-i18n="wa.welcome">¡Hola! 🎨 Soy Silvana de Arte Sensorial. ¿Sobre qué experiencia te gustaría recibir información?</p>
+          <span class="wa-bubble-meta" data-i18n="wa.status">En línea · Lun–Sáb</span>
+        </div>
+
+        <div class="wa-chips" role="group" aria-label="Consultas rápidas">
+          <button type="button" class="wa-chip" data-chip="1" data-i18n="wa.chip1">🎨 Academia niños</button>
+          <button type="button" class="wa-chip" data-chip="2" data-i18n="wa.chip2">🌿 Bienestar adultos</button>
+          <button type="button" class="wa-chip" data-chip="3" data-i18n="wa.chip3">🎉 Cumpleaños</button>
+          <button type="button" class="wa-chip" data-chip="4" data-i18n="wa.chip4">📅 Horarios y tarifas</button>
+        </div>
+      </div>
+
+      <form class="wa-panel-form" id="waWidgetForm">
+        <input
+          type="text"
+          id="waWidgetInput"
+          class="wa-input"
+          placeholder="Escribe tu mensaje..."
+          autocomplete="off"
+          aria-label="Mensaje para WhatsApp"
+        >
+        <button type="submit" id="waWidgetSend" class="wa-send-btn" aria-label="Enviar por WhatsApp" title="Enviar por WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <button
+      type="button"
+      id="waWidgetBtn"
+      class="fab-wa"
+      aria-expanded="false"
+      aria-controls="waWidgetPanel"
+      aria-label="Abrir chat de WhatsApp"
+      title="Escríbenos por WhatsApp"
+    >
+      <span class="fab-wa-tooltip" data-i18n="wa.tooltip">¿Hablamos?</span>
+      <span class="fab-wa-dot" aria-hidden="true"></span>
+      <svg class="fab-wa-icon-chat" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.25.7-1.44 1.34-2.01 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.73-.64-3.04-1.31-5.02-4.38-5.17-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.86 2.1.93 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.07.99.3.15.5.23.58.35.07.13.07.73-.18 1.43z"/>
+      </svg>
+      <svg class="fab-wa-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
